@@ -1,0 +1,53 @@
+<mvc:View
+    controllerName="com.databind.databind.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="mainPage" title="Advanced Data Handling">
+
+        <content>
+
+            <!-- Toolbar -->
+            <Toolbar id="mainToolbar">
+                <Button id="btnFilter" text="Filter Pending" press=".onFilterPending" />
+                <Button id="btnSort" text="Sort by Amount" press=".onSortAmount" />
+            </Toolbar>
+
+            <HBox id="mainHBox">
+
+                <!-- List -->
+                <List
+                    id="reqList"
+                    items="{/Requisitions}">
+
+                    <StandardListItem
+                        id="reqListItem"
+                        title="{ReqId}"
+                        description="{Supplier}"
+                        info="{Amount}"
+                        infoState="{
+                            path: 'Amount',
+                            formatter: '.formatter.amountState'
+                        }"
+                        type="Active"
+                        press=".onSelect" />
+                </List>
+
+                <!-- Details -->
+                <VBox id="detailBox" class="sapUiMediumMargin">
+
+                    <Title id="titleDetails" text="Details" />
+
+                    <Text id="txtId" text="ID: {/ReqId}" />
+                    <Text id="txtSupplier" text="Supplier: {/Supplier}" />
+                    <Text id="txtAmount" text="Amount: {/Amount}" />
+                    <Text id="txtStatus" text="Status: {/Status}" />
+
+                </VBox>
+
+            </HBox>
+
+        </content>
+
+    </Page>
+</mvc:View>
